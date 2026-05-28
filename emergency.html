@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Services - Health Center</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    .emergency-steps { background: var(--white); padding: 70px 0; }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+    .step-card {
+      text-align: center;
+      padding: 32px 20px;
+      border-radius: var(--radius);
+      background: var(--light-grey);
+      position: relative;
+      transition: var(--transition);
+    }
+    .step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .step-num {
+      width: 44px; height: 44px;
+      background: var(--danger);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-main);
+      font-weight: 800;
+      font-size: 18px;
+      margin: 0 auto 16px;
+    }
+    .step-card h3 { font-family: var(--font-main); font-size: 17px; font-weight: 700; color: var(--dark2); margin-bottom: 8px; }
+    .step-card p { color: var(--grey); font-size: 14px; }
+    .first-aid { background: var(--light-grey); padding: 70px 0; }
+    .first-aid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .first-aid-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .first-aid-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+    .first-aid-card h3 { font-family: var(--font-main); font-size: 16px; font-weight: 700; color: var(--dark2); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .first-aid-card ul { padding-left: 18px; }
+    .first-aid-card ul li { color: var(--grey); font-size: 13px; margin-bottom: 6px; }
+    .blink { animation: blink 1s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar" style="background:var(--danger);">
+  <div class="container">
+    <div>
+      <span><i class="fas fa-phone"></i> Emergency: 108</span>
+      <span><i class="fas fa-ambulance"></i> Ambulance: 102</span>
+      <span><i class="fas fa-clock"></i> 24/7 Open</span>
+    </div>
+    <div><span><i class="fas fa-map-marker-alt"></i> 123 Medical Drive, Mumbai</span></div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav>
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">Health<span>+</span> Center</a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About Us</a>
+      <a href="doctors.html">Doctors</a>
+      <a href="index.html#services">Services</a>
+      <a href="emergency.html" class="active">Emergency</a>
+      <a href="appointment.html" class="btn-nav"><i class="fas fa-calendar-check"></i> Appointment</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Emergency Hero -->
+<section class="emergency-hero">
+  <div class="container" style="text-align:center;">
+    <div class="blink" style="font-size:52px;margin-bottom:16px;">🚨</div>
+    <h1>Emergency Services</h1>
+    <p>Our 24/7 emergency team is always ready. Call immediately for life-threatening situations.</p>
+    <div>
+      <a href="tel:108" class="emergency-number">📞 108</a>
+    </div>
+    <p style="font-size:14px;opacity:0.78;margin-top:8px;">Free emergency number — available all day, every day</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:24px;">
+      <a href="tel:102" class="btn btn-outline"><i class="fas fa-ambulance"></i> Ambulance: 102</a>
+      <a href="tel:010-060-0160" class="btn btn-outline"><i class="fas fa-hospital"></i> Hospital: 010-060-0160</a>
+    </div>
+  </div>
+</section>
+
+<!-- Emergency Contacts Grid -->
+<section style="background:var(--white);padding:70px 0;">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Emergency Contacts</span>
+      <h2>Key Emergency Numbers</h2>
+      <p>Save these numbers for quick access during medical emergencies.</p>
+      <div class="divider" style="background:var(--danger);"></div>
+    </div>
+    <div class="emergency-cards">
+      <div class="emergency-card">
+        <div class="icon">🚑</div>
+        <h3>Ambulance</h3>
+        <p>24/7 ambulance service with trained paramedics and life-saving equipment.</p>
+        <div class="phone"><a href="tel:102" style="color:var(--danger);">102</a></div>
+        <a href="tel:102" class="btn btn-primary" style="margin-top:14px;width:100%;justify-content:center;background:var(--danger);">Call Now</a>
+      </div>
+      <div class="emergency-card">
+        <div class="icon">🏥</div>
+        <h3>Emergency Room</h3>
+        <p>Our ER is staffed 24/7 with trauma specialists and critical care nurses.</p>
+        <div class="phone"><a href="tel:108" style="color:var(--danger);">108</a></div>
+        <a href="tel:108" class="btn btn-primary" style="margin-top:14px;width:100%;justify-content:center;background:var(--danger);">Call Now</a>
+      </div>
+      <div class="emergency-card">
+        <div class="icon">❤️</div>
+        <h3>Cardiac Emergency</h3>
+        <p>Immediate response for heart attacks, chest pain, and cardiac arrest cases.</p>
+        <div class="phone"><a href="tel:010-040-0140" style="color:var(--danger);">010-040-0140</a></div>
+        <a href="tel:010-040-0140" class="btn btn-primary" style="margin-top:14px;width:100%;justify-content:center;background:var(--danger);">Call Now</a>
+      </div>
+      <div class="emergency-card">
+        <div class="icon">🧠</div>
+        <h3>Neuro Emergency</h3>
+        <p>Stroke response, seizure management, and acute neurological care around the clock.</p>
+        <div class="phone"><a href="tel:010-050-0150" style="color:var(--danger);">010-050-0150</a></div>
+        <a href="tel:010-050-0150" class="btn btn-primary" style="margin-top:14px;width:100%;justify-content:center;background:var(--danger);">Call Now</a>
+      </div>
+      <div class="emergency-card">
+        <div class="icon">🤰</div>
+        <h3>Maternity Emergency</h3>
+        <p>Immediate care for pregnancy complications, difficult labor, and neonatal emergencies.</p>
+        <div class="phone"><a href="tel:010-070-0170" style="color:var(--danger);">010-070-0170</a></div>
+        <a href="tel:010-070-0170" class="btn btn-primary" style="margin-top:14px;width:100%;justify-content:center;background:var(--danger);">Call Now</a>
+      </div>
+      <div class="emergency-card">
+        <div class="icon">☣️</div>
+        <h3>Poison Control</h3>
+        <p>Expert toxicology support for poisoning, overdoses, and chemical exposure cases.</p>
+        <div class="phone"><a href="tel:1800-116-117" style="color:var(--danger);">1800-116-117</a></div>
+        <a href="tel:1800-116-117" class="btn btn-primary" style="margin-top:14px;width:100%;justify-content:center;background:var(--danger);">Call Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What to Do Steps -->
+<section class="emergency-steps">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" style="color:var(--danger)">Quick Guide</span>
+      <h2>What to Do in an Emergency</h2>
+      <p>Stay calm and follow these steps to get the fastest possible help.</p>
+      <div class="divider" style="background:var(--danger);"></div>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Stay Calm</h3>
+        <p>Take a breath and assess the situation. Panicking makes things worse. You can handle this.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Call 108</h3>
+        <p>Dial 108 immediately and describe the emergency clearly — location, patient's condition.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Ensure Safety</h3>
+        <p>Move the patient to safety if possible. Do not move anyone with suspected spinal injury.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>Provide First Aid</h3>
+        <p>Apply basic first aid — stop bleeding with pressure, perform CPR if trained, and keep patient warm.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <h3>Wait for Help</h3>
+        <p>Stay on the line with 108 dispatch. Unlock doors and send someone to guide the ambulance.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">6</div>
+        <h3>Inform the Team</h3>
+        <p>Tell the paramedics all medications, allergies, and medical history when they arrive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- First Aid Quick Reference -->
+<section class="first-aid">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" style="color:var(--danger)">First Aid</span>
+      <h2>Quick First Aid Reference</h2>
+      <p>Basic guidance for common emergencies while waiting for professional help.</p>
+      <div class="divider" style="background:var(--danger);"></div>
+    </div>
+    <div class="first-aid-grid">
+      <div class="first-aid-card">
+        <h3>❤️ Heart Attack Signs</h3>
+        <ul>
+          <li>Chest pain, pressure or tightness</li>
+          <li>Pain radiating to arm, jaw, or back</li>
+          <li>Shortness of breath, sweating</li>
+          <li>Call 108 immediately — time is critical</li>
+          <li>Help patient sit comfortably, loosen clothing</li>
+          <li>Give aspirin if available and not allergic</li>
+        </ul>
+      </div>
+      <div class="first-aid-card">
+        <h3>🧠 Stroke (F.A.S.T.)</h3>
+        <ul>
+          <li><strong>F</strong>ace drooping on one side</li>
+          <li><strong>A</strong>rm weakness or numbness</li>
+          <li><strong>S</strong>peech slurred or confused</li>
+          <li><strong>T</strong>ime — call 108 immediately</li>
+          <li>Note the time symptoms started</li>
+          <li>Do not give food/water</li>
+        </ul>
+      </div>
+      <div class="first-aid-card">
+        <h3>🩸 Severe Bleeding</h3>
+        <ul>
+          <li>Apply firm, direct pressure on wound</li>
+          <li>Use a clean cloth or bandage</li>
+          <li>Do not remove the cloth if soaked — add more</li>
+          <li>Elevate the injured area above heart level</li>
+          <li>Call 108 for deep or uncontrolled bleeding</li>
+          <li>Keep patient warm and calm</li>
+        </ul>
+      </div>
+      <div class="first-aid-card">
+        <h3>😮‍💨 Choking (Adult)</h3>
+        <ul>
+          <li>Ask: "Are you choking?" — if no answer, act</li>
+          <li>Give 5 firm back blows between shoulder blades</li>
+          <li>Follow with 5 abdominal thrusts (Heimlich)</li>
+          <li>Alternate back blows and thrusts</li>
+          <li>If unconscious, begin CPR</li>
+          <li>Call 108 if obstruction not cleared</li>
+        </ul>
+      </div>
+      <div class="first-aid-card">
+        <h3>🔥 Burns</h3>
+        <ul>
+          <li>Cool with cool (not cold) running water for 10–20 min</li>
+          <li>Remove jewelry near the burn</li>
+          <li>Do NOT apply butter, toothpaste, or ice</li>
+          <li>Cover with a clean, non-fluffy bandage</li>
+          <li>Call 108 for large, deep, or facial burns</li>
+          <li>Do not break blisters</li>
+        </ul>
+      </div>
+      <div class="first-aid-card">
+        <h3>💊 Unconscious Person</h3>
+        <ul>
+          <li>Check for breathing and response</li>
+          <li>Call 108 immediately</li>
+          <li>Place in recovery position if breathing</li>
+          <li>Begin CPR if no pulse or breathing</li>
+          <li>30 chest compressions, 2 rescue breaths</li>
+          <li>Continue until help arrives</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map & Location -->
+<section style="background:var(--white);padding:60px 0;">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Find Us</span>
+      <h2>Emergency Room Location</h2>
+      <div class="divider" style="background:var(--danger);"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.9055754060626!2d72.87654951490!3d19.07609298709!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c8f0a3eda2cd:0x7c0f6c8b4fb3e4d3!2sMumbai%2C+Maharashtra!5e0!3m2!1sen!2sin!4v1620000000000" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+      <div class="contact-info-box">
+        <h3 style="color:var(--danger);">🚨 Emergency Department</h3>
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <h4>Emergency Entrance</h4>
+            <p>Ground Floor, East Wing<br>123 Medical Drive, Mumbai – 400053</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon" style="background:#fde8e8;">📞</div>
+          <div>
+            <h4>Emergency Hotlines</h4>
+            <p>Emergency: <strong style="color:var(--danger);">108</strong><br>Ambulance: <strong style="color:var(--danger);">102</strong><br>Hospital: 010-060-0160</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div>
+            <h4>Emergency Hours</h4>
+            <p><strong style="color:var(--danger);">Open 24 hours, 7 days a week</strong><br>Including public holidays</p>
+          </div>
+        </div>
+        <a href="tel:108" class="btn-submit" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--danger);border:none;cursor:pointer;text-decoration:none;margin-top:20px;font-size:16px;">
+          <i class="fas fa-phone-alt"></i> Call Emergency: 108
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="footer-logo">Health<span>+</span> Center</div>
+        <p>Providing compassionate, world-class healthcare since 2004.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="doctors.html">Doctors</a>
+          <a href="appointment.html">Appointments</a>
+          <a href="emergency.html">Emergency</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Emergency Numbers</h4>
+        <div class="footer-links">
+          <a href="tel:108">Emergency: 108</a>
+          <a href="tel:102">Ambulance: 102</a>
+          <a href="tel:010-060-0160">Hospital: 010-060-0160</a>
+          <a href="tel:1800-116-117">Poison: 1800-116-117</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <div class="footer-hours">
+          <div class="hour-row"><span>Mon – Fri</span><span>6 AM – 10 PM</span></div>
+          <div class="hour-row"><span>Saturday</span><span>9 AM – 8 PM</span></div>
+          <div class="hour-row"><span>Emergency</span><span>24/7 Open</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Health Center. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" title="Back to Top">↑</button>
+<script src="js/main.js"></script>
+</body>
+</html>

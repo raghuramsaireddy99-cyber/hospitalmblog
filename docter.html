@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Doctors - Health Center</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .filter-btn {
+      padding: 9px 20px;
+      border-radius: 25px;
+      border: 2px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-family: var(--font-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .search-box {
+      position: relative;
+      min-width: 240px;
+    }
+    .search-box input {
+      padding-left: 40px;
+      border-radius: 25px;
+      border: 2px solid var(--light-grey);
+    }
+    .search-box input:focus { border-color: var(--primary); }
+    .search-box i {
+      position: absolute;
+      left: 14px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--grey);
+    }
+    .doctor-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 5000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .doctor-modal-overlay.open { display: flex; }
+    .doctor-modal {
+      background: var(--white);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      padding: 36px;
+      position: relative;
+      animation: fadeUp 0.3s ease;
+    }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 20px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--grey);
+      line-height: 1;
+    }
+    .modal-close:hover { color: var(--danger); }
+    .modal-header { display: flex; gap: 20px; align-items: center; margin-bottom: 24px; }
+    .modal-avatar {
+      width: 80px; height: 80px; min-width: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary-light);
+    }
+    .modal-header h2 { font-family: var(--font-main); font-size: 22px; font-weight: 700; color: var(--dark2); margin-bottom: 4px; }
+    .modal-header .specialty { color: var(--primary); font-weight: 600; font-size: 14px; }
+    .modal-body p { color: var(--grey); font-size: 14px; margin-bottom: 18px; line-height: 1.7; }
+    .modal-details { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+    .detail-item { background: var(--light-grey); border-radius: 6px; padding: 12px; }
+    .detail-item label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--grey); font-family: var(--font-main); font-weight: 700; display: block; margin-bottom: 4px; }
+    .detail-item span { font-size: 14px; font-weight: 600; color: var(--dark2); }
+    .no-results { text-align: center; padding: 60px 20px; color: var(--grey); }
+    .no-results i { font-size: 48px; color: var(--light-grey); display: block; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <div class="container">
+    <div>
+      <span><i class="fas fa-phone"></i> 010-060-0160</span>
+      <span><i class="fas fa-clock"></i> Mon–Fri: 6:00 AM – 10:00 PM</span>
+    </div>
+    <div><span><i class="fas fa-map-marker-alt"></i> 123 Medical Drive, Mumbai</span></div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav>
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">Health<span>+</span> Center</a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About Us</a>
+      <a href="doctors.html" class="active">Doctors</a>
+      <a href="index.html#services">Services</a>
+      <a href="emergency.html">Emergency</a>
+      <a href="appointment.html" class="btn-nav"><i class="fas fa-calendar-check"></i> Appointment</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Hero -->
+<div class="page-hero">
+  <div class="container">
+    <h1>Our Medical Team</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Our Doctors</div>
+  </div>
+</div>
+
+<!-- Doctors Section -->
+<section style="background:var(--light-grey);">
+  <div class="container">
+
+    <!-- Filter & Search -->
+    <div class="filter-bar">
+      <div class="filter-btns">
+        <button class="filter-btn active" data-dept="all">All Departments</button>
+        <button class="filter-btn" data-dept="general">General Medicine</button>
+        <button class="filter-btn" data-dept="cardiology">Cardiology</button>
+        <button class="filter-btn" data-dept="neurology">Neurology</button>
+        <button class="filter-btn" data-dept="dental">Dental</button>
+        <button class="filter-btn" data-dept="maternity">Maternity</button>
+        <button class="filter-btn" data-dept="orthopedics">Orthopedics</button>
+      </div>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="doctorSearch" placeholder="Search by name or specialty..." />
+      </div>
+    </div>
+
+    <div class="doctors-grid" id="doctorsGrid">
+
+      <!-- Doctor 1 -->
+      <div class="doctor-card" data-dept="general">
+        <div class="doctor-img">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="Dr. Nate Baston" />
+          <div class="doctor-overlay">
+            <div class="social-links">
+              <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr. Nate Baston</h3>
+          <div class="specialty">General Medicine</div>
+          <div class="contact-info"><i class="fas fa-phone"></i> 010-020-0120</div>
+          <div class="contact-info"><i class="fas fa-envelope"></i> general@healthcenter.com</div>
+          <div style="display:flex;gap:8px;margin-top:14px;">
+            <button class="btn" style="flex:1;justify-content:center;background:var(--primary-light);color:var(--primary-dark);border:none;cursor:pointer;" onclick="openModal('nate')"><i class="fas fa-user"></i> Profile</button>
+            <a href="appointment.html" class="btn" style="flex:1;justify-content:center;background:var(--primary);color:var(--white);"><i class="fas fa-calendar-plus"></i> Book</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctor 2 -->
+      <div class="doctor-card" data-dept="maternity">
+        <div class="doctor-img">
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&q=80" alt="Dr. Sarah Mitchell" />
+          <div class="doctor-overlay">
+            <div class="social-links">
+              <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr. Sarah Mitchell</h3>
+          <div class="specialty">Obstetrics & Gynecology</div>
+          <div class="contact-info"><i class="fas fa-phone"></i> 010-070-0170</div>
+          <div class="contact-info"><i class="fas fa-envelope"></i> maternity@healthcenter.com</div>
+          <div style="display:flex;gap:8px;margin-top:14px;">
+            <button class="btn" style="flex:1;justify-content:center;background:var(--primary-light);color:var(--primary-dark);border:none;cursor:pointer;" onclick="openModal('sarah')"><i class="fas fa-user"></i> Profile</button>
+            <a href="appointment.html" class="btn" style="flex:1;justify-content:center;background:var(--primary);color:var(--white);"><i class="fas fa-calendar-plus"></i> Book</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctor 3 -->
+      <div class="doctor-card" data-dept="cardiology">
+        <div class="doctor-img">
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&q=80" alt="Dr. Miasha Nakahara" />
+          <div class="doctor-overlay">
+            <div class="social-links">
+              <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr. Miasha Nakahara</h3>
+          <div class="specialty">Cardiology</div>
+          <div class="contact-info"><i class="fas fa-phone"></i> 010-040-0140</div>
+          <div class="contact-info"><i class="fas fa-envelope"></i> cardio@healthcenter.com</div>
+          <div style="display:flex;gap:8px;margin-top:14px;">
+            <button class="btn" style="flex:1;justify-content:center;background:var(--primary-light);color:var(--primary-dark);border:none;cursor:pointer;" onclick="openModal('miasha')"><i class="fas fa-user"></i> Profile</button>
+            <a href="appointment.html" class="btn" style="flex:1;justify-content:center;background:var(--primary);color:var(--white);"><i class="fas fa-calendar-plus"></i> Book</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctor 4 -->
+      <div class="doctor-card" data-dept="neurology">
+        <div class="doctor-img">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80" alt="Dr. James Wilson" />
+          <div class="doctor-overlay">
+            <div class="social-links">
+              <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr. James Wilson</h3>
+          <div class="specialty">Neurology</div>
+          <div class="contact-info"><i class="fas fa-phone"></i> 010-050-0150</div>
+          <div class="contact-info"><i class="fas fa-envelope"></i> neuro@healthcenter.com</div>
+          <div style="display:flex;gap:8px;margin-top:14px;">
+            <button class="btn" style="flex:1;justify-content:center;background:var(--primary-light);color:var(--primary-dark);border:none;cursor:pointer;" onclick="openModal('james')"><i class="fas fa-user"></i> Profile</button>
+            <a href="appointment.html" class="btn" style="flex:1;justify-content:center;background:var(--primary);color:var(--white);"><i class="fas fa-calendar-plus"></i> Book</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctor 5 -->
+      <div class="doctor-card" data-dept="dental">
+        <div class="doctor-img">
+          <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&q=80" alt="Dr. Priya Sharma" />
+          <div class="doctor-overlay">
+            <div class="social-links">
+              <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr. Priya Sharma</h3>
+          <div class="specialty">Dental Surgery</div>
+          <div class="contact-info"><i class="fas fa-phone"></i> 010-030-0130</div>
+          <div class="contact-info"><i class="fas fa-envelope"></i> dental@healthcenter.com</div>
+          <div style="display:flex;gap:8px;margin-top:14px;">
+            <button class="btn" style="flex:1;justify-content:center;background:var(--primary-light);color:var(--primary-dark);border:none;cursor:pointer;" onclick="openModal('priya')"><i class="fas fa-user"></i> Profile</button>
+            <a href="appointment.html" class="btn" style="flex:1;justify-content:center;background:var(--primary);color:var(--white);"><i class="fas fa-calendar-plus"></i> Book</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctor 6 -->
+      <div class="doctor-card" data-dept="orthopedics">
+        <div class="doctor-img">
+          <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&q=80" alt="Dr. Ravi Patel" />
+          <div class="doctor-overlay">
+            <div class="social-links">
+              <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr. Ravi Patel</h3>
+          <div class="specialty">Orthopedics</div>
+          <div class="contact-info"><i class="fas fa-phone"></i> 010-080-0180</div>
+          <div class="contact-info"><i class="fas fa-envelope"></i> ortho@healthcenter.com</div>
+          <div style="display:flex;gap:8px;margin-top:14px;">
+            <button class="btn" style="flex:1;justify-content:center;background:var(--primary-light);color:var(--primary-dark);border:none;cursor:pointer;" onclick="openModal('ravi')"><i class="fas fa-user"></i> Profile</button>
+            <a href="appointment.html" class="btn" style="flex:1;justify-content:center;background:var(--primary);color:var(--white);"><i class="fas fa-calendar-plus"></i> Book</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /doctors-grid -->
+
+    <div class="no-results" id="noResults" style="display:none;">
+      <i class="fas fa-user-md"></i>
+      <p>No doctors found for your search. Try a different keyword or department.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Doctor Modal -->
+<div class="doctor-modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="doctor-modal" id="doctorModal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="footer-logo">Health<span>+</span> Center</div>
+        <p>Providing compassionate, world-class healthcare since 2004.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="doctors.html">Doctors</a>
+          <a href="appointment.html">Appointments</a>
+          <a href="emergency.html">Emergency</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Departments</h4>
+        <div class="footer-links">
+          <a href="#">Cardiology</a>
+          <a href="#">Neurology</a>
+          <a href="#">Dental Care</a>
+          <a href="#">Maternity</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <div class="footer-hours">
+          <div class="hour-row"><span>Mon – Fri</span><span>6 AM – 10 PM</span></div>
+          <div class="hour-row"><span>Saturday</span><span>9 AM – 8 PM</span></div>
+          <div class="hour-row"><span>Emergency</span><span>24/7 Open</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Health Center. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" title="Back to Top">↑</button>
+
+<script src="js/main.js"></script>
+<script>
+const doctors = {
+  nate: {
+    name: 'Dr. Nate Baston',
+    specialty: 'General Medicine / Principal',
+    img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=120&q=80',
+    phone: '010-020-0120', email: 'general@healthcenter.com',
+    experience: '18 Years', patients: '3,200+', lang: 'English, Hindi',
+    bio: 'Dr. Baston is our General Principal with 18 years of experience in diagnosing and managing a wide range of medical conditions. He is known for his thorough consultations and compassionate care.',
+    avail: 'Mon–Fri, 9 AM–6 PM'
+  },
+  sarah: {
+    name: 'Dr. Sarah Mitchell',
+    specialty: 'Obstetrics & Gynecology',
+    img: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=120&q=80',
+    phone: '010-070-0170', email: 'maternity@healthcenter.com',
+    experience: '14 Years', patients: '2,800+', lang: 'English, Hindi, Marathi',
+    bio: 'Dr. Mitchell specializes in high-risk pregnancies, normal deliveries, and gynecological surgeries. She has helped thousands of mothers through safe and healthy pregnancies.',
+    avail: 'Mon–Sat, 10 AM–5 PM'
+  },
+  miasha: {
+    name: 'Dr. Miasha Nakahara',
+    specialty: 'Cardiology',
+    img: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=120&q=80',
+    phone: '010-040-0140', email: 'cardio@healthcenter.com',
+    experience: '16 Years', patients: '4,100+', lang: 'English, Hindi',
+    bio: 'Dr. Nakahara is a leading cardiologist specializing in interventional cardiology and heart failure management. She has trained at top institutions globally.',
+    avail: 'Tue, Thu, Sat: 8 AM–4 PM'
+  },
+  james: {
+    name: 'Dr. James Wilson',
+    specialty: 'Neurology',
+    img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=120&q=80',
+    phone: '010-050-0150', email: 'neuro@healthcenter.com',
+    experience: '12 Years', patients: '1,900+', lang: 'English',
+    bio: 'Dr. Wilson focuses on stroke management, epilepsy, and neurological rehabilitation. He brings cutting-edge neurological care to our patients.',
+    avail: 'Mon, Wed, Fri: 9 AM–5 PM'
+  },
+  priya: {
+    name: 'Dr. Priya Sharma',
+    specialty: 'Dental Surgery & Orthodontics',
+    img: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=120&q=80',
+    phone: '010-030-0130', email: 'dental@healthcenter.com',
+    experience: '10 Years', patients: '5,000+', lang: 'English, Hindi, Gujarati',
+    bio: 'Dr. Sharma is an expert in cosmetic dentistry, orthodontics, and oral surgery. She is committed to helping patients achieve confident, healthy smiles.',
+    avail: 'Mon–Fri, 11 AM–7 PM'
+  },
+  ravi: {
+    name: 'Dr. Ravi Patel',
+    specialty: 'Orthopedic Surgery',
+    img: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=120&q=80',
+    phone: '010-080-0180', email: 'ortho@healthcenter.com',
+    experience: '15 Years', patients: '3,600+', lang: 'English, Hindi, Gujarati',
+    bio: 'Dr. Patel specializes in joint replacement surgery, sports injuries, and spinal disorders. He pioneered minimally invasive orthopedic techniques at our center.',
+    avail: 'Mon–Thu: 8 AM–4 PM'
+  }
+};
+
+function openModal(id) {
+  const d = doctors[id];
+  if (!d) return;
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-header">
+      <img src="${d.img}" alt="${d.name}" class="modal-avatar" />
+      <div>
+        <h2>${d.name}</h2>
+        <div class="specialty">${d.specialty}</div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p>${d.bio}</p>
+      <div class="modal-details">
+        <div class="detail-item"><label>Experience</label><span>${d.experience}</span></div>
+        <div class="detail-item"><label>Patients</label><span>${d.patients}</span></div>
+        <div class="detail-item"><label>Availability</label><span>${d.avail}</span></div>
+        <div class="detail-item"><label>Languages</label><span>${d.lang}</span></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="tel:${d.phone}" class="btn btn-primary" style="font-size:13px;padding:10px 20px;"><i class="fas fa-phone"></i> ${d.phone}</a>
+        <a href="appointment.html" class="btn" style="background:var(--primary-light);color:var(--primary-dark);font-size:13px;padding:10px 20px;"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+      </div>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// No-results feedback
+const searchInput = document.getElementById('doctorSearch');
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    const visible = [...document.querySelectorAll('.doctor-card')].filter(c => c.style.display !== 'none');
+    document.getElementById('noResults').style.display = visible.length ? 'none' : 'block';
+  });
+}
+</script>
+</body>
+</html>
